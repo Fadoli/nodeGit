@@ -1,0 +1,9 @@
+{
+  "name": "gitviewer",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "bun run ./src/index.js",
+    "dev": "bun run --watch ./src/index.js"
+  },
+  "private": true
+}

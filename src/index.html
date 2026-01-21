@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitViewer - GitKraken Style</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+    <div id="sidebar">
+        <div class="sidebar-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="margin: 0;">Repositories</h3>
+            </div>
+            <div id="repo-list"></div>
+            <input type="file" id="repo-picker" webkitdirectory directory style="display: none;" onchange="handleRepoPick(event)">
+            <button onclick="document.getElementById('repo-picker').click()" style="width: 100%; margin-top: 5px; background: var(--bg-light); color: var(--text-main); border: 1px solid var(--border); padding: 5px; cursor: pointer; border-radius: 4px;">+ Add Repo</button>
+        </div>
+        <div class="sidebar-section">
+            <h3>Branches</h3>
+            <div id="branch-list"></div>
+        </div>
+        <div class="sidebar-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="margin: 0;">Stashes</h3>
+                <button onclick="createStash()" style="background: none; border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; border-radius: 3px; padding: 2px 6px; font-size: 0.7rem;">+ Stash</button>
+            </div>
+            <div id="stash-list"></div>
+        </div>
+        <div class="sidebar-section" style="flex: 1; overflow-y: auto;">
+            <h3>Staging</h3>
+            <div id="status-list"></div>
+            <div id="commit-form" style="margin-top: 10px; display: none;">
+                <textarea id="commit-msg" placeholder="Commit message..." style="width: 100%; background: var(--bg-darker); color: white; border: 1px solid var(--border); padding: 8px; margin-bottom: 5px; border-radius: 4px; resize: vertical; min-height: 60px; font-family: inherit; box-sizing: border-box;"></textarea>
+                <button onclick="commitChanges()" style="width: 100%; background: var(--accent); color: white; border: none; padding: 8px; cursor: pointer; border-radius: 4px; font-weight: bold;">Commit</button>
+            </div>
+        </div>
+    </div>
+    <div id="main">
+        <div id="toolbar">
+            <strong id="current-repo">GitViewer</strong>
+            <div style="flex: 1; margin: 0 20px; max-width: 400px;">
+                <input type="text" id="log-search" placeholder="Filter commits (message, author, hash)..." oninput="filterCommits()" style="width: 100%; background: var(--bg-darker); color: white; border: 1px solid var(--border); padding: 6px 12px; border-radius: 4px;">
+            </div>
+            <button onclick="init()" style="background: none; border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; border-radius: 4px; padding: 6px 12px; font-size: 0.85rem;">Refresh</button>
+        </div>
+        <div id="content-area">
+            <div id="commit-list">
+                <div style="padding: 20px;">Loading commits...</div>
+            </div>
+            <div id="resizer" class="resizer"></div>
+            <div id="details-pane">
+                <div class="details-header" id="details-header">
+                    <h3>Commit Details</h3>
+                </div>
+                <div class="details-content" id="details-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

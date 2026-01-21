@@ -1,0 +1,296 @@
+:root {
+    --bg-darker: #1a1a1b;
+    --bg-dark: #232324;
+    --bg-light: #2c2c2e;
+    --text-main: #e1e1e1;
+    --text-dim: #a0a0a0;
+    --accent: #4a90e2;
+    --border: #333333;
+}
+body {
+    background-color: var(--bg-darker);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+#sidebar {
+    width: 260px;
+    background-color: var(--bg-dark);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-section {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+.sidebar-section h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+.list-item {
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.list-item .delete-btn {
+    visibility: hidden;
+    color: var(--text-dim);
+    padding: 0 4px;
+    border-radius: 3px;
+}
+.list-item:hover .delete-btn {
+    visibility: visible;
+}
+.list-item .delete-btn:hover {
+    color: #f44336;
+    background: rgba(244, 67, 54, 0.1);
+}
+.list-item:hover {
+    background-color: var(--bg-light);
+}
+.list-item.active {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+#main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-darker);
+    overflow: hidden;
+}
+#toolbar {
+    height: 50px;
+    background-color: var(--bg-dark);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+#content-area {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+#commit-list {
+    flex: 1;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    position: relative;
+}
+.commit {
+    padding: 0 15px;
+    height: 32px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+.commit:hover {
+    background-color: var(--bg-light);
+}
+.commit.selected {
+    background-color: rgba(74, 144, 226, 0.2);
+    border-left: 3px solid var(--accent);
+}
+.commit.graph-only {
+    height: 32px;
+    border-bottom: none;
+}
+.commit.graph-only:hover {
+    background: none;
+}
+.commit-graph-col {
+    min-width: 100px;
+    height: 100%;
+    position: relative;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+}
+.graph-char {
+    display: inline-block;
+    width: 10px;
+    text-align: center;
+    font-family: 'Cascadia Code', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1;
+}
+.graph-char.node {
+    font-size: 16px;
+    font-weight: bold;
+}
+.commit-hash {
+    font-family: monospace;
+    color: var(--accent);
+    width: 65px;
+    min-width: 65px;
+}
+.commit-subject {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+.commit-refs {
+    display: inline-flex;
+    gap: 4px;
+    margin-right: 8px;
+}
+.ref-badge {
+    background: #3e4451;
+    color: #abb2bf;
+    border: 1px solid #4b5263;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.ref-badge.head {
+    background: rgba(74, 144, 226, 0.2);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.ref-badge.stash {
+    background: rgba(255, 152, 0, 0.15);
+    color: #ff9800;
+    border-color: #ff9800;
+}
+.commit-author {
+    color: var(--text-dim);
+    width: 120px;
+    min-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+}
+.commit-date {
+    color: var(--text-dim);
+    width: 100px;
+    min-width: 100px;
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+#details-pane {
+    width: 500px;
+    background-color: var(--bg-dark);
+    border-left: 1px solid var(--border);
+    display: none;
+    flex-direction: column;
+}
+#details-pane.active {
+    display: flex;
+}
+.details-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--bg-darker);
+}
+.details-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+.file-item:hover {
+    background-color: var(--bg-light);
+}
+.file-status {
+    width: 20px;
+    font-weight: bold;
+    margin-right: 10px;
+    text-align: center;
+    font-size: 0.8rem;
+}
+.status-M { color: #e2c08d; }
+.status-A { color: #81b88b; }
+.status-D { color: #c74e39; }
+.status-R { color: #73c991; }
+
+pre {
+    background: var(--bg-darker);
+    padding: 0;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    overflow-x: auto;
+    margin: 0;
+}
+.diff-line {
+    display: flex;
+    white-space: pre;
+}
+.diff-num {
+    width: 40px;
+    min-width: 40px;
+    padding-right: 10px;
+    text-align: right;
+    color: #555;
+    user-select: none;
+    border-right: 1px solid #333;
+    margin-right: 10px;
+}
+.diff-content {
+    padding-right: 10px;
+}
+.diff-add { background-color: rgba(63, 185, 80, 0.15); color: #aff5b4; }
+.diff-sub { background-color: rgba(248, 81, 73, 0.15); color: #ffa198; }
+.diff-info { background-color: rgba(56, 139, 253, 0.1); color: #79c0ff; font-weight: bold; }
+.diff-meta { color: var(--text-dim); font-style: italic; }
+
+.resizer {
+    width: 4px;
+    cursor: col-resize;
+    background-color: transparent;
+    transition: background-color 0.2s;
+    z-index: 10;
+    display: none;
+}
+.resizer:hover, .resizer.active {
+    background-color: var(--accent);
+}
+#resizer.visible {
+    display: block;
+}
